@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Гарячі клавіші — Довідка</title>
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --card:#12161c;
+      --text:#e8eef6;
+      --muted:#a9b4c2;
+      --line:#222a35;
+      --accent:#7aa7ff;
+      --badge:#1b2230;
+      --kbd:#0f141b;
+      --good:#48d597;
+      --warn:#ffcf5a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:linear-gradient(180deg, #07080a, var(--bg));
+      color:var(--text);
+    }
+    header{
+      padding:28px 18px 12px;
+      border-bottom:1px solid var(--line);
+      background:rgba(18,22,28,.85);
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(8px);
+      z-index:10;
+    }
+    .wrap{max-width:1100px; margin:0 auto;}
+    h1{margin:0 0 6px; font-size:20px; font-weight:700;}
+    .sub{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
+    .toolbar{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .search{
+      flex:1 1 260px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+    }
+    .search input{
+      width:100%;
+      border:0;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:14px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      background:var(--card);
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--text);
+      font-size:13px;
+      user-select:none;
+      cursor:pointer;
+    }
+    .pill input{accent-color:var(--accent)}
+    main{padding:18px;}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    section{
+      grid-column: span 12;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+    }
+    @media (min-width: 900px){
+      section.half{grid-column: span 6;}
+    }
+    .sec-h{
+      padding:14px 16px;
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-h h2{margin:0; font-size:15px;}
+    .count{color:var(--muted); font-size:12px;}
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+    th, td{
+      padding:12px 16px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+    }
+    th{
+      text-align:left;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+    }
+    tr:last-child td{border-bottom:0}
+    .desc{color:var(--text); font-size:14px; line-height:1.35}
+    .note{color:var(--muted); font-size:12px; margin-top:4px}
+    .keys{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      align-items:center;
+    }
+    kbd{
+      background:var(--kbd);
+      border:1px solid var(--line);
+      border-bottom-color:#0b0f15;
+      border-radius:8px;
+      padding:5px 8px;
+      font-size:12px;
+      color:var(--text);
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,.05);
+      white-space:nowrap;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:var(--badge);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:4px 8px;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .badge strong{color:var(--text); font-weight:600}
+    footer{
+      padding:18px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line);
+    }
+    .hidden{display:none !important;}
+    .tip{
+      margin-top:10px;
+      padding:10px 12px;
+      border:1px dashed var(--line);
+      border-radius:12px;
+      color:var(--muted);
+      font-size:12px;
+      background:rgba(0,0,0,.2);
+    }
+    .legend{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Гарячі клавіші додатку</h1>
+      <p class="sub">
+        Довідник комбінацій клавіш. Пошук працює по клавішах та опису. Фільтри показують команди, що використовують модифікатори.
+      </p>
+
+      <div class="toolbar">
+        <div class="search" role="search">
+          <span aria-hidden="true" style="color:var(--muted)">🔎</span>
+          <input id="q" type="search" placeholder="Пошук: наприклад, grid, палiтра, Ctrl, Enter, +, видалити…" />
+        </div>
+
+        <label class="pill"><input type="checkbox" id="fCtrl" /> Лише з Ctrl</label>
+        <label class="pill"><input type="checkbox" id="fShift" /> Лише з Shift</label>
+        <label class="pill"><input type="checkbox" id="fAlt" /> Лише з Alt</label>
+      </div>
+
+      <div class="legend">
+        <span class="badge"><strong>Ctrl</strong> також враховує <strong>Cmd</strong> (macOS)</span>
+        <span class="badge">Alt часто блокує стандартну дію браузера</span>
+      </div>
+
+      <div class="tip">
+        Примітка: у полі <strong>TEXTAREA</strong> гарячі клавіші не обробляються (як у коді).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" id="sections"></div>
+  </main>
+
+  <footer class="wrap">
+    Якщо потрібно, можу автоматично згенерувати цю сторінку з твоєї JS-таблиці (data-driven), щоб синхронізувалась із кодом і не роз’їжджалась при змінах.
+  </footer>
+
+<script>
+  // Дані з твого обробника клавіш (узагальнено у “команди”).
+  // keys: масив “візуальних” комбінацій
+  // mods: {ctrl, shift, alt} — чи використовує команда модифікатор
+  const HOTKEYS = [
+    // Grid / Opacity / Palette
+    { cat:"Сітка та прозорість", keys:["+"], mods:{alt:false,ctrl:false,shift:false}, desc:"Збільшити параметр сітки (grid +).", note:"Alt + '+' збільшує довжину послідовності палітри." },
+    { cat:"Сітка та прозорість", keys:["Alt","+"] , mods:{alt:true,ctrl:false,shift:false}, desc:"Збільшити довжину послідовності палітри." },
+    { cat:"Сітка та прозорість", keys:["-"], mods:{alt:false,ctrl:false,shift:false}, desc:"Зменшити параметр сітки (grid -).", note:"Alt + '-' зменшує довжину послідовності палітри." },
+    { cat:"Сітка та прозорість", keys:["Alt","-"], mods:{alt:true,ctrl:false,shift:false}, desc:"Зменшити довжину послідовності палітри." },
+    { cat:"Сітка та прозорість", keys:["Numpad /"], mods:{alt:false,ctrl:false,shift:false}, desc:"Зменшити прозорість (opacity -)." },
+    { cat:"Сітка та прозорість", keys:["Numpad *"], mods:{alt:false,ctrl:false,shift:false}, desc:"Збільшити прозорість (opacity +)." },
+    { cat:"Сітка та прозорість", keys:["T"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути прозорість між максимумом/мінімумом." },
+
+    // Fill / Grid mode / Help
+    { cat:"Режими та допомога", keys:["F"], mods:{alt:false,ctrl:false,shift:false}, desc:"Заповнити плитки по сітці (звичайний режим)." , note:"Shift: sequence; Ctrl: next."},
+    { cat:"Режими та допомога", keys:["Shift","F"], mods:{alt:false,ctrl:false,shift:true}, desc:"Заповнити плитки по сітці у режимі sequence."},
+    { cat:"Режими та допомога", keys:["Ctrl","F"], mods:{alt:false,ctrl:true,shift:false}, desc:"Заповнити плитки по сітці у режимі next."},
+    { cat:"Режими та допомога", keys:["G"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути сітку." },
+    { cat:"Режими та допомога", keys:["Shift","G"], mods:{alt:false,ctrl:false,shift:true}, desc:"Змінити тип сітки." },
+    { cat:"Режими та допомога", keys:["/","? (Shift+/)"], mods:{alt:false,ctrl:false,shift:false}, desc:"Відкрити/закрити довідку." },
+
+    // Vector path / Selection / Delete / Clear
+    { cat:"Векторний шлях та вибір", keys:["O"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути: закрити шлях у Vector Path tool." , note:"Shift+O: spin layer tiles."},
+    { cat:"Векторний шлях та вибір", keys:["Shift","O"], mods:{alt:false,ctrl:false,shift:true}, desc:"Перемкнути обертання (spin) плиток шару."},
+    { cat:"Векторний шлях та вибір", keys:["H"], mods:{alt:false,ctrl:false,shift:false}, desc:"Показ/приховати маркери виділення." },
+    { cat:"Векторний шлях та вибір", keys:["Esc"], mods:{alt:false,ctrl:false,shift:false}, desc:"Очистити виділення." },
+    { cat:"Векторний шлях та вибір", keys:["Del"], mods:{alt:false,ctrl:false,shift:false}, desc:"Видалити плитки (або активну точку векторного шляху, якщо активна)." , note:"Shift+Del: альтернативна поведінка; Ctrl+Shift+Del: очистити всі шари."},
+    { cat:"Векторний шлях та вибір", keys:["Ctrl","Shift","Del"], mods:{alt:false,ctrl:true,shift:true}, desc:"Очистити всі шари." },
+
+    // Mirror / Draw / Edit / Move / Erase
+    { cat:"Інструменти та режими", keys:["Backspace"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути Mirror tool." , note:"Ctrl+Backspace: only reflection."},
+    { cat:"Інструменти та режими", keys:["Ctrl","Backspace"], mods:{alt:false,ctrl:true,shift:false}, desc:"Mirror tool: лише віддзеркалення (reflection only)." },
+    { cat:"Інструменти та режими", keys:["D"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути Draw mode." , note:"Shift+D: Debug mode."},
+    { cat:"Інструменти та режими", keys:["Shift","D"], mods:{alt:false,ctrl:false,shift:true}, desc:"Перемкнути Debug mode." },
+    { cat:"Інструменти та режими", keys:["E"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути Edit mode." },
+    { cat:"Інструменти та режими", keys:["M"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути Move mode." },
+    { cat:"Інструменти та режими", keys:["Q"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути Erase mode.", note:"Параметр залежить від Shift (erase_mode_switch_command(!shift))." },
+
+    // Space / Enter actions
+    { cat:"Векторний шлях та дії", keys:["Space"], mods:{alt:false,ctrl:false,shift:false}, desc:"Vector path tool (залежить від Shift)." , note:"Ctrl+Space (на body): зробити vector path з плиток шару."},
+    { cat:"Векторний шлях та дії", keys:["Ctrl","Space"], mods:{alt:false,ctrl:true,shift:false}, desc:"Зробити vector path з плиток шару (коли фокус на body)." },
+    { cat:"Векторний шлях та дії", keys:["Enter"], mods:{alt:false,ctrl:false,shift:false}, desc:"Вибрати плитки по векторному шляху." , note:"Ctrl: draw shape; Shift: sequence; Alt: next."},
+    { cat:"Векторний шлях та дії", keys:["Ctrl","Enter"], mods:{alt:false,ctrl:true,shift:false}, desc:"Намалювати shape з vector path tiles (скидає paletteStrategy)." },
+    { cat:"Векторний шлях та дії", keys:["Shift","Enter"], mods:{alt:false,ctrl:false,shift:true}, desc:"Намалювати shape (режим sequence)." },
+    { cat:"Векторний шлях та дії", keys:["Alt","Enter"], mods:{alt:true,ctrl:false,shift:false}, desc:"Намалювати shape (режим next)." },
+
+    // Random / Shapes
+    { cat:"Фігури та генерація", keys:["R"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути random color." , note:"Shift+R: додати випадкову плитку."},
+
+    { cat:"Фігури та генерація", keys:["`","~ (Shift+`)"], mods:{alt:false,ctrl:false,shift:false}, desc:"Застосувати форму 'slash'.", note:"Shift+`: додати випадкову плитку."},
+    { cat:"Фігури та генерація", keys:["1"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: square." },
+    { cat:"Фігури та генерація", keys:["2"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: circle." },
+    { cat:"Фігури та генерація", keys:["3"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (3)." },
+    { cat:"Фігури та генерація", keys:["4"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (4)." },
+    { cat:"Фігури та генерація", keys:["5"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (5)." },
+    { cat:"Фігури та генерація", keys:["6"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (6)." },
+    { cat:"Фігури та генерація", keys:["7"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (7)." },
+    { cat:"Фігури та генерація", keys:["8"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polygon (8)." },
+    { cat:"Фігури та генерація", keys:["9"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: origami." },
+    { cat:"Фігури та генерація", keys:["0"], mods:{alt:false,ctrl:false,shift:false}, desc:"Форма: polyline." },
+
+    // Layers / Clipboard / Panels
+    { cat:"Шари та панелі", keys:["Tab"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перейти до наступного шару (shift/next layer logic)." },
+    { cat:"Шари та панелі", keys:["["], mods:{alt:false,ctrl:false,shift:false}, desc:"Зменшити масштаб сітки шару." },
+    { cat:"Шари та панелі", keys:["]"], mods:{alt:false,ctrl:false,shift:false}, desc:"Збільшити масштаб сітки шару." },
+    { cat:"Шари та панелі", keys:["Ctrl","A"], mods:{alt:false,ctrl:true,shift:false}, desc:"Виділити все." },
+    { cat:"Шари та панелі", keys:["A"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути auto break." },
+    { cat:"Шари та панелі", keys:["Ctrl","C"], mods:{alt:false,ctrl:true,shift:false}, desc:"Копіювати в буфер." },
+    { cat:"Шари та панелі", keys:["C"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути clone mode шару." },
+    { cat:"Шари та панелі", keys:["J"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути режим ширини пензля." },
+    { cat:"Шари та панелі", keys:["Ctrl","K"], mods:{alt:false,ctrl:true,shift:false}, desc:"Видалити шар." },
+    { cat:"Шари та панелі", keys:["L"], mods:{alt:false,ctrl:false,shift:false}, desc:"Показ/приховати панель шарів." },
+    { cat:"Шари та панелі", keys:["Ctrl","L"], mods:{alt:false,ctrl:true,shift:false}, desc:"Додати шар." },
+    { cat:"Шари та панелі", keys:["N"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути глобальний стан шарів." },
+    { cat:"Шари та панелі", keys:["I"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути інтерполяцію Vector Path tool." },
+    { cat:"Шари та панелі", keys:["Ctrl","I"], mods:{alt:false,ctrl:true,shift:false}, desc:"Інвертувати векторний шлях." },
+
+    // Stencil
+    { cat:"Stencil", keys:["Home"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути stencil tool." },
+    { cat:"Stencil", keys:["End"], mods:{alt:false,ctrl:false,shift:false}, desc:"Центрувати stencil image." },
+    { cat:"Stencil", keys:["PageUp"], mods:{alt:false,ctrl:false,shift:false}, desc:"Завантажити stencil image." },
+    { cat:"Stencil", keys:["PageDown"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перенести stencil image у шар." },
+
+    // Camera / Timeline
+    { cat:"Камера та таймлайн", keys:[","], mods:{alt:false,ctrl:false,shift:false}, desc:"Зупинити таймлайн камери.", note:"Shift+,: revert run; Ctrl+,: reverse." },
+    { cat:"Камера та таймлайн", keys:["Ctrl",","], mods:{alt:false,ctrl:true,shift:false}, desc:"Перемкнути реверс камери." },
+    { cat:"Камера та таймлайн", keys:["Shift",","], mods:{alt:false,ctrl:false,shift:true}, desc:"Revert run камери." },
+    { cat:"Камера та таймлайн", keys:["."], mods:{alt:false,ctrl:false,shift:false}, desc:"Запустити таймлайн камери.", note:"Shift+.: pin layer." },
+    { cat:"Камера та таймлайн", keys:["Shift","."], mods:{alt:false,ctrl:false,shift:true}, desc:"Закріпити шар (pin layer)." },
+
+    // Optimization / Save
+    { cat:"Оптимізація та збереження", keys:["F1"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути deep optimization плиток." },
+    { cat:"Оптимізація та збереження", keys:["F2"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути caching шарів." },
+    { cat:"Оптимізація та збереження", keys:["F3"], mods:{alt:false,ctrl:false,shift:false}, desc:"Зберегти картинку (true) + перемкнути gamify model." },
+    { cat:"Оптимізація та збереження", keys:["Shift","S"], mods:{alt:false,ctrl:false,shift:true}, desc:"Зберегти картинку." },
+    { cat:"Оптимізація та збереження", keys:["S"], mods:{alt:false,ctrl:false,shift:false}, desc:"Зберегти файл." },
+
+    // Palette / Visibility / Replace / Locks
+    { cat:"Палітра, видимість, заміни", keys:["U"], mods:{alt:false,ctrl:false,shift:false}, desc:"Зменшити базові точки векторного шляху." },
+    { cat:"Палітра, видимість, заміни", keys:["Shift","U"], mods:{alt:false,ctrl:false,shift:true}, desc:"Зменшити underlying tiles у виділенні (density)." },
+    { cat:"Палітра, видимість, заміни", keys:["V"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути видимість шарів." },
+    { cat:"Палітра, видимість, заміни", keys:["Ctrl","V"], mods:{alt:false,ctrl:true,shift:false}, desc:"Вставити з буфера (звичайно)." },
+    { cat:"Палітра, видимість, заміни", keys:["Shift","V"], mods:{alt:false,ctrl:false,shift:true}, desc:"Вставити з буфера (альтернативний режим)." },
+    { cat:"Палітра, видимість, заміни", keys:["W"], mods:{alt:false,ctrl:false,shift:false}, desc:"Замінити колір у виділенні (звичайно).", note:"Shift: sequence; Alt: next." },
+    { cat:"Палітра, видимість, заміни", keys:["Shift","W"], mods:{alt:false,ctrl:false,shift:true}, desc:"Замінити колір у виділенні (sequence)." },
+    { cat:"Палітра, видимість, заміни", keys:["Alt","W"], mods:{alt:true,ctrl:false,shift:false}, desc:"Замінити колір у виділенні (next)." },
+    { cat:"Палітра, видимість, заміни", keys:["X"], mods:{alt:false,ctrl:false,shift:false}, desc:"X-lock." },
+    { cat:"Палітра, видимість, заміни", keys:["Ctrl","X"], mods:{alt:false,ctrl:true,shift:false}, desc:"Вибрати плитки за кольором." },
+    { cat:"Палітра, видимість, заміни", keys:["Y"], mods:{alt:false,ctrl:false,shift:false}, desc:"Y-lock." },
+    { cat:"Палітра, видимість, заміни", keys:["Insert"], mods:{alt:false,ctrl:false,shift:false}, desc:"Перемкнути break mark." },
+
+    // Background / Panels / Zoom
+    { cat:"Інтерфейс та вигляд", keys:["B"], mods:{alt:false,ctrl:false,shift:false}, desc:"Фон: rotate (black/white/custom)." , note:"Ctrl: add; Shift: remove."},
+    { cat:"Інтерфейс та вигляд", keys:["Ctrl","B"], mods:{alt:false,ctrl:true,shift:false}, desc:"Фон: add." },
+    { cat:"Інтерфейс та вигляд", keys:["Shift","B"], mods:{alt:false,ctrl:false,shift:true}, desc:"Фон: remove." },
+    { cat:"Інтерфейс та вигляд", keys:["P"], mods:{alt:false,ctrl:false,shift:false}, desc:"Відкрити/закрити палітру (hex) або mixer (circle)." , note:"Ctrl+P: перемкнути стан панелей."},
+    { cat:"Інтерфейс та вигляд", keys:["Ctrl","P"], mods:{alt:false,ctrl:true,shift:false}, desc:"Перемкнути стан панелей." },
+    { cat:"Інтерфейс та вигляд", keys:["Z"], mods:{alt:false,ctrl:false,shift:false}, desc:"Zoom selection switch." , note:"Shift+Z: insert point fixed."},
+    { cat:"Інтерфейс та вигляд", keys:["Shift","Z"], mods:{alt:false,ctrl:false,shift:true}, desc:"Insert point fixed switch." },
+
+    // Arrows / History / Elevation / Palette actions
+    { cat:"Навігація та історія", keys:["ArrowUp"], mods:{alt:false,ctrl:false,shift:false}, desc:"Підняти плитки (elevate up).", note:"Ctrl: move layer up; Shift: import layer colors." },
+    { cat:"Навігація та історія", keys:["Ctrl","ArrowUp"], mods:{alt:false,ctrl:true,shift:false}, desc:"Перемістити шар вгору." },
+    { cat:"Навігація та історія", keys:["Shift","ArrowUp"], mods:{alt:false,ctrl:false,shift:true}, desc:"Імпортувати кольори шару у палітру." },
+    { cat:"Навігація та історія", keys:["ArrowDown"], mods:{alt:false,ctrl:false,shift:false}, desc:"Опустити плитки (elevate down).", note:"Ctrl: move layer down; Shift: add color." },
+    { cat:"Навігація та історія", keys:["Ctrl","ArrowDown"], mods:{alt:false,ctrl:true,shift:false}, desc:"Перемістити шар вниз." },
+    { cat:"Навігація та історія", keys:["Shift","ArrowDown"], mods:{alt:false,ctrl:false,shift:true}, desc:"Додати колір у палітру." },
+    { cat:"Навігація та історія", keys:["ArrowLeft"], mods:{alt:false,ctrl:false,shift:false}, desc:"History back.", note:"Без Ctrl: один режим; з Ctrl: інший (history_back_command(!ctrl))." },
+    { cat:"Навігація та історія", keys:["ArrowRight"], mods:{alt:false,ctrl:false,shift:false}, desc:"History forward.", note:"Без Ctrl: один режим; з Ctrl: інший (history_forward_command(!ctrl))." },
+
+    // Vector path tool special
+    { cat:"Векторний шлях та дії", keys:["F4"], mods:{alt:false,ctrl:false,shift:false}, desc:"Vector path tool switch (true, false)." },
+  ];
+
+  const sectionsEl = document.getElementById("sections");
+  const qEl = document.getElementById("q");
+  const fCtrl = document.getElementById("fCtrl");
+  const fShift = document.getElementById("fShift");
+  const fAlt = document.getElementById("fAlt");
+
+  function groupByCategory(items){
+    const map = new Map();
+    for(const it of items){
+      if(!map.has(it.cat)) map.set(it.cat, []);
+      map.get(it.cat).push(it);
+    }
+    return map;
+  }
+
+  function normalize(s){ return (s || "").toString().toLowerCase().trim(); }
+
+  function matchFilters(item){
+    const q = normalize(qEl.value);
+
+    const needsCtrl = fCtrl.checked;
+    const needsShift = fShift.checked;
+    const needsAlt = fAlt.checked;
+
+    if (needsCtrl && !item.mods.ctrl) return false;
+    if (needsShift && !item.mods.shift) return false;
+    if (needsAlt && !item.mods.alt) return false;
+
+    if (!q) return true;
+
+    const hay = [
+      item.cat,
+      item.desc,
+      item.note || "",
+      (item.keys || []).join(" "),
+    ].map(normalize).join(" | ");
+
+    return hay.includes(q);
+  }
+
+  function render(){
+    const filtered = HOTKEYS.filter(matchFilters);
+
+    const grouped = groupByCategory(filtered);
+    sectionsEl.innerHTML = "";
+
+    const cats = Array.from(grouped.keys()).sort((a,b)=>a.localeCompare(b, document.documentElement.lang));
+    for(const cat of cats){
+      const items = grouped.get(cat);
+      const section = document.createElement("section");
+      section.className = "half";
+
+      section.innerHTML = `
+        <div class="sec-h">
+          <h2>${cat}</h2>
+          <div class="count">${items.length} ${document.documentElement.lang === 'lv' ? 'komandas' : 'команд(и)'}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:34%">${document.documentElement.lang === 'lv' ? 'Taustiņi' : 'Клавіші'}</th>
+              <th>${document.documentElement.lang === 'lv' ? 'Darbība' : 'Дія'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${items.map(rowToHtml).join("")}
+          </tbody>
+        </table>
+      `;
+      sectionsEl.appendChild(section);
+    }
+
+    if (filtered.length === 0){
+      const empty = document.createElement("section");
+      empty.innerHTML = `
+        <div class="sec-h">
+          <h2>${document.documentElement.lang === 'lv' ? 'Nekas nav atrasts' : 'Нічого не знайдено'}</h2>
+          <div class="count">0 ${document.documentElement.lang === 'lv' ? 'komandas' : 'команд'}</div>
+        </div>
+        <div style="padding:16px; color:var(--muted); font-size:13px;">
+          ${document.documentElement.lang === 'lv' ? 'Mainiet meklējumu vai izslēdziet modifikatoru filtrus.' : 'Спробуй змінити запит або вимкнути фільтри модифікаторів.'}
+        </div>
+      `;
+      sectionsEl.appendChild(empty);
+    }
+  }
+
+  function rowToHtml(item){
+    const keyHtml = (item.keys || []).map(k => `<kbd>${escapeHtml(k)}</kbd>`).join("");
+    const mods = [];
+    if (item.mods.ctrl) mods.push("Ctrl");
+    if (item.mods.shift) mods.push("Shift");
+    if (item.mods.alt) mods.push("Alt");
+
+    const badge = mods.length
+      ? `<div class="note"><span class="badge">${document.documentElement.lang === 'lv' ? 'Modifikatori' : 'Модифікатори'}: <strong>${mods.join(", ")}</strong></span></div>`
+      : "";
+
+    const note = item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : "";
+
+    return `
+      <tr>
+        <td>
+          <div class="keys">${keyHtml}</div>
+          ${badge}
+        </td>
+        <td>
+          <div class="desc">${escapeHtml(item.desc)}</div>
+          ${note}
+        </td>
+      </tr>
+    `;
+  }
+
+  function escapeHtml(str){
+    return (str ?? "").toString()
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  qEl.addEventListener("input", render);
+  fCtrl.addEventListener("change", render);
+  fShift.addEventListener("change", render);
+  fAlt.addEventListener("change", render);
+
+  render();
+</script>
+<script src="lv-keys-help.js"></script>
+</body>
+</html>

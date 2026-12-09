@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UI Tools Help Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 6px 8px;
+        }
+
+        .tag-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #bbb;
+            background: #fff;
+            border-radius: 16px;
+            padding: 4px 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .tag-chip input {
+            accent-color: #666;
+        }
+
+        .tag-chip input:checked+span {
+            font-weight: 700;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            width: 240px;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .card svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            margin: 0 0 5px;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            margin: 0 0 8px;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: #eee;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.75em;
+            color: #333;
+        }
+
+        .pagination {
+            margin-top: 15px;
+        }
+
+        .pagination button {
+            margin: 0 2px;
+            padding: 5px 10px;
+            border: 1px solid #999;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .pagination button.active {
+            background: #666;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <h1>UI Tools</h1>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search by title...">
+        <label for="pageSize">Page size:</label>
+        <select id="pageSize">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="40">40</option>
+        </select>
+        <span>Filter by tags:</span>
+        <div id="tagFilter" class="tag-filter" role="group" aria-label="Filter by tags"></div>
+    </div>
+
+    <div class="cards" id="cardsContainer"></div>
+    <div class="pagination" id="pagination"></div>
+
+    <script src="commands.js"></script>
+    <script src="lv-help.js"></script>
+    <script src="help.js"></script>
+
+    </script>
+</body>
+
+</html>
