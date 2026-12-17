@@ -1,0 +1,1 @@
+(function(){let e=e=>Array.from(new Uint8Array(e),e=>e.toString(16).padStart(2,`0`)).join(``);async function t({salt:t,challenge:n,maxnumber:r},i=globalThis.crypto.subtle){let a=new TextEncoder;for(let o=0;o<=r;o++)if(e(await i.digest(`SHA-256`,a.encode(t+o)))===n)return o;return null}self.onmessage=async e=>self.postMessage(await t(e.data))})();

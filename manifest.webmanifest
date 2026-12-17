@@ -1,0 +1,10 @@
+{
+    "name": "StoryTileCraft Islands",
+    "short_name": "Islands",
+    "start_url": "/island",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f6f3ec",
+    "theme_color": "#2f6f6a",
+    "icons": [{ "src": "/island-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
